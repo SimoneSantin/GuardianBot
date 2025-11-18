@@ -24,7 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'lidar_detection = GuardianBot.lidar_detection:main'
+            'lidar_detection = GuardianBot.lidar_detection:main',
+            'mic_detection = GuardianBot.mic_detection:main',
+            'mic_navigation = GuardianBot.mic_navigation:main',
         ],
     },
 )

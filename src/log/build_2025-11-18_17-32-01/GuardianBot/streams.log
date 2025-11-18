@@ -1,0 +1,46 @@
+[1.105s] Invoking command in '/home/simone-wsl/GuardianBot/src/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data
+[1.354s] running egg_info
+[1.355s] creating ../build/GuardianBot/GuardianBot.egg-info
+[1.356s] writing ../build/GuardianBot/GuardianBot.egg-info/PKG-INFO
+[1.357s] writing dependency_links to ../build/GuardianBot/GuardianBot.egg-info/dependency_links.txt
+[1.357s] writing entry points to ../build/GuardianBot/GuardianBot.egg-info/entry_points.txt
+[1.357s] writing requirements to ../build/GuardianBot/GuardianBot.egg-info/requires.txt
+[1.357s] writing top-level names to ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
+[1.358s] writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.360s] reading manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.361s] writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.362s] running build
+[1.362s] running build_py
+[1.362s] creating /home/simone-wsl/GuardianBot/src/build/GuardianBot/build
+[1.363s] creating /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib
+[1.363s] creating /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.363s] copying GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.363s] copying GuardianBot/__init__.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.363s] copying GuardianBot/lidar_detection.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.363s] copying GuardianBot/noise_monitor.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.364s] copying GuardianBot/tuning.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.364s] running install
+[1.366s] running install_lib
+[1.367s] creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.367s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.367s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/__init__.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.368s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/lidar_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.368s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/noise_monitor.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.368s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/tuning.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.368s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_detection.py to mic_detection.cpython-310.pyc
+[1.369s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/__init__.py to __init__.cpython-310.pyc
+[1.369s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/lidar_detection.py to lidar_detection.cpython-310.pyc
+[1.370s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/noise_monitor.py to noise_monitor.cpython-310.pyc
+[1.372s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/tuning.py to tuning.cpython-310.pyc
+[1.374s] running install_data
+[1.374s] creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index
+[1.374s] creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index
+[1.375s] creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index/packages
+[1.375s] copying resource/GuardianBot -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index/packages
+[1.376s] copying package.xml -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/GuardianBot
+[1.376s] running install_egg_info
+[1.379s] Copying ../build/GuardianBot/GuardianBot.egg-info to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info
+[1.383s] running install_scripts
+[1.400s] Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.401s] writing list of installed files to '/home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log'
+[1.428s] Invoked command in '/home/simone-wsl/GuardianBot/src/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data

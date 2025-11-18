@@ -1,0 +1,19 @@
+[0.702s] Invoking command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build --no-deps symlink_data --force
+[0.984s] running develop
+[1.141s] running egg_info
+[1.141s] writing GuardianBot.egg-info/PKG-INFO
+[1.141s] writing dependency_links to GuardianBot.egg-info/dependency_links.txt
+[1.141s] writing entry points to GuardianBot.egg-info/entry_points.txt
+[1.142s] writing requirements to GuardianBot.egg-info/requires.txt
+[1.142s] writing top-level names to GuardianBot.egg-info/top_level.txt
+[1.145s] reading manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[1.146s] writing manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[1.148s] running build_ext
+[1.148s] Creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot.egg-link (link to .)
+[1.149s] Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.150s] 
+[1.150s] Installed /home/simone-wsl/GuardianBot/src/build/GuardianBot
+[1.150s] running symlink_data
+[1.150s] symbolically linking /home/simone-wsl/GuardianBot/src/build/GuardianBot/resource/GuardianBot -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index/packages
+[1.150s] symbolically linking /home/simone-wsl/GuardianBot/src/build/GuardianBot/package.xml -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/GuardianBot
+[1.182s] Invoked command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build --no-deps symlink_data --force

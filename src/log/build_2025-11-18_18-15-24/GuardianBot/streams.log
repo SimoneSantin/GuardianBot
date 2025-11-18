@@ -1,0 +1,18 @@
+[0.969s] Invoking command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build --no-deps symlink_data
+[1.265s] running develop
+[1.442s] running egg_info
+[1.442s] writing GuardianBot.egg-info/PKG-INFO
+[1.442s] writing dependency_links to GuardianBot.egg-info/dependency_links.txt
+[1.443s] writing entry points to GuardianBot.egg-info/entry_points.txt
+[1.443s] writing requirements to GuardianBot.egg-info/requires.txt
+[1.443s] writing top-level names to GuardianBot.egg-info/top_level.txt
+[1.446s] reading manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[1.447s] writing manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[1.449s] running build_ext
+[1.449s] Creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot.egg-link (link to .)
+[1.450s] Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.451s] Installing mic_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.451s] 
+[1.451s] Installed /home/simone-wsl/GuardianBot/src/build/GuardianBot
+[1.451s] running symlink_data
+[1.484s] Invoked command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build --no-deps symlink_data

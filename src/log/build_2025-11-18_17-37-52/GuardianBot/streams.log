@@ -1,0 +1,21 @@
+[1.000s] Invoking command in '/home/simone-wsl/GuardianBot/src/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data
+[1.226s] running egg_info
+[1.227s] writing ../build/GuardianBot/GuardianBot.egg-info/PKG-INFO
+[1.227s] writing dependency_links to ../build/GuardianBot/GuardianBot.egg-info/dependency_links.txt
+[1.227s] writing entry points to ../build/GuardianBot/GuardianBot.egg-info/entry_points.txt
+[1.227s] writing requirements to ../build/GuardianBot/GuardianBot.egg-info/requires.txt
+[1.227s] writing top-level names to ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
+[1.230s] reading manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.233s] writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.234s] running build
+[1.234s] running build_py
+[1.235s] running install
+[1.238s] running install_lib
+[1.241s] running install_data
+[1.241s] running install_egg_info
+[1.243s] removing '/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info' (and everything under it)
+[1.244s] Copying ../build/GuardianBot/GuardianBot.egg-info to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info
+[1.246s] running install_scripts
+[1.265s] Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.266s] writing list of installed files to '/home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log'
+[1.292s] Invoked command in '/home/simone-wsl/GuardianBot/src/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data
