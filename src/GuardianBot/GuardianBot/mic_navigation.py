@@ -34,17 +34,25 @@ class PersonAlertNode(Node):
 
         for r in results.boxes:
             cls_id = int(r.cls[0])
-            # class_id 0 = person (COCO dataset)
             if cls_id == 0:
                 x1, y1, x2, y2 = r.xyxy[0]
+
+                # Force all to Python floats
+                x1 = float(x1)
+                y1 = float(y1)
+                x2 = float(x2)
+                y2 = float(y2)
+
                 w = x2 - x1
                 h = y2 - y1
                 area = w * h
+
                 if area > max_area:
                     max_area = area
                     person_seen = True
 
-        distance_msg = Float32()
+
+        distance_msg = float(max_area)
 
         if person_seen:
             if max_area > self.stop_threshold:
