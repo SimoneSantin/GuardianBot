@@ -7,15 +7,19 @@ import usb.util
 import time
 from GuardianBot.tuning import Tuning  
 
-#CANNOT DETECT THE MICROPHONE DESPITE I CAN SEE IT THROUGH SSH, TRY TO MODIFY THE RULES WITH A LINUX MACHINE
 
 class MicrophoneNode(Node):
+
     def __init__(self):
         super().__init__('microphone_node')
         self.get_logger().info("MicrophoneNode started")
 
-        # publisher
-        self.pub = self.create_publisher(Float32, '/sound_angle_raw', 10)
+        # Topic output for navigation
+        self.pub = self.create_publisher(
+            Float32,
+            '/sound_direction',
+            10
+        )
 
         # Init USB device
         dev = usb.core.find(idVendor=0x2886, idProduct=0x0018)
@@ -26,6 +30,8 @@ class MicrophoneNode(Node):
         self.mic = Tuning(dev)
 
         self.timer = self.create_timer(0.05, self.read_mic)
+
+        Tuning.set_vad_threshold(3.5)
 
     def read_mic(self):
         raw_angle = self.mic.direction

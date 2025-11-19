@@ -1,0 +1,46 @@
+[0.965s] Invoking command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build
+[1.218s] running develop
+[1.396s] Removing /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot.egg-link (link to .)
+[1.429s] Invoked command in '/home/simone-wsl/GuardianBot/src/build/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/simone-wsl/GuardianBot/src/build/GuardianBot/build
+[1.432s] Invoking command in '/home/simone-wsl/GuardianBot/src/GuardianBot': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data --force
+[1.657s] running egg_info
+[1.658s] writing ../build/GuardianBot/GuardianBot.egg-info/PKG-INFO
+[1.659s] writing dependency_links to ../build/GuardianBot/GuardianBot.egg-info/dependency_links.txt
+[1.659s] writing entry points to ../build/GuardianBot/GuardianBot.egg-info/entry_points.txt
+[1.659s] writing requirements to ../build/GuardianBot/GuardianBot.egg-info/requires.txt
+[1.659s] writing top-level names to ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
+[1.661s] reading manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.668s] writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+[1.669s] running build
+[1.669s] running build_py
+[1.670s] copying GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.672s] copying GuardianBot/sound_direction.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.673s] copying GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+[1.674s] running install
+[1.675s] running install_lib
+[1.676s] creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.676s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.676s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/sound_direction.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.677s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/__init__.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.677s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.677s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/lidar_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.678s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/noise_monitor.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.680s] copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/tuning.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+[1.681s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_detection.py to mic_detection.cpython-310.pyc
+[1.682s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/sound_direction.py to sound_direction.cpython-310.pyc
+[1.683s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/__init__.py to __init__.cpython-310.pyc
+[1.683s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_navigation.py to mic_navigation.cpython-310.pyc
+[1.684s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/lidar_detection.py to lidar_detection.cpython-310.pyc
+[1.684s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/noise_monitor.py to noise_monitor.cpython-310.pyc
+[1.685s] byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/tuning.py to tuning.cpython-310.pyc
+[1.688s] running install_data
+[1.689s] copying resource/GuardianBot -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index/packages
+[1.692s] copying package.xml -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/GuardianBot
+[1.693s] running install_egg_info
+[1.694s] Copying ../build/GuardianBot/GuardianBot.egg-info to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info
+[1.696s] running install_scripts
+[1.717s] Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.717s] Installing mic_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.717s] Installing mic_navigation script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+[1.717s] writing list of installed files to '/home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log'
+[1.746s] Invoked command in '/home/simone-wsl/GuardianBot/src/GuardianBot' returned '0': PYTHONPATH=/home/simone-wsl/GuardianBot/src/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/GuardianBot build --build-base /home/simone-wsl/GuardianBot/src/build/GuardianBot/build install --record /home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log --single-version-externally-managed install_data --force

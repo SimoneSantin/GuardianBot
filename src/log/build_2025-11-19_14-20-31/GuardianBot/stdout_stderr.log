@@ -1,0 +1,42 @@
+running develop
+Removing /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot.egg-link (link to .)
+running egg_info
+writing ../build/GuardianBot/GuardianBot.egg-info/PKG-INFO
+writing dependency_links to ../build/GuardianBot/GuardianBot.egg-info/dependency_links.txt
+writing entry points to ../build/GuardianBot/GuardianBot.egg-info/entry_points.txt
+writing requirements to ../build/GuardianBot/GuardianBot.egg-info/requires.txt
+writing top-level names to ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
+reading manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+running build
+running build_py
+copying GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/sound_direction.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+running install
+running install_lib
+creating /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/sound_direction.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/__init__.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/lidar_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/noise_monitor.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/tuning.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_detection.py to mic_detection.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/sound_direction.py to sound_direction.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_navigation.py to mic_navigation.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/lidar_detection.py to lidar_detection.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/noise_monitor.py to noise_monitor.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/tuning.py to tuning.cpython-310.pyc
+running install_data
+copying resource/GuardianBot -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/ament_index/resource_index/packages
+copying package.xml -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/share/GuardianBot
+running install_egg_info
+Copying ../build/GuardianBot/GuardianBot.egg-info to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info
+running install_scripts
+Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing mic_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing mic_navigation script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+writing list of installed files to '/home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log'
