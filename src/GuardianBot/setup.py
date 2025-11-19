@@ -28,6 +28,7 @@ setup(
             'mic_detection = GuardianBot.mic_detection:main',
             'mic_navigation = GuardianBot.mic_navigation:main',
             'obstacle_avoidance= GuardianBot.obstacle_avoidance:main',
+            'patrol= GuardianBot.patrol:main',
         ],
     },
 )
