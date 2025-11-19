@@ -13,24 +13,20 @@ class PersonAlertNode(Node):
         super().__init__('person_alert_node')
         self.get_logger().info("PersonAlertNode started")
 
-        # Subscriber alla camera RGB
         self.bridge = CvBridge()
         self.create_subscription(Image, '/camera/rgb/image_raw', self.image_callback, 1)
 
-        # Publisher unico: distanza o alert
         self.dist_pub = self.create_publisher(Float32, '/person_distance', 10)
 
-        # Soglia area per alert
         self.stop_threshold = 30000
 
-        # Carica YOLOv8 modello pre-addestrato (yolov8n.pt per small)
         self.model = YOLO('yolov8n.pt')
 
     def image_callback(self, msg: Image):
-        # Converti frame ROS → OpenCV
+        
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
 
-        # Esegui inferenza YOLO
+       
         results = self.model.predict(frame, verbose=False)[0]
 
         max_area = 0

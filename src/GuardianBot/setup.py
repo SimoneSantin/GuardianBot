@@ -27,6 +27,7 @@ setup(
             'lidar_detection = GuardianBot.lidar_detection:main',
             'mic_detection = GuardianBot.mic_detection:main',
             'mic_navigation = GuardianBot.mic_navigation:main',
+            'obstacle_avoidance= GuardianBot.obstacle_avoidance:main',
         ],
     },
 )

@@ -1,1 +1,0 @@
-/home/simone-wsl/GuardianBot/src/GuardianBot/setup.py
