@@ -29,6 +29,7 @@ setup(
             'mic_navigation = GuardianBot.mic_navigation:main',
             'obstacle_avoidance= GuardianBot.obstacle_avoidance:main',
             'patrol= GuardianBot.patrol:main',
+            'driving_no_patrol= GuardianBot.driving_no_patrol:main',
         ],
     },
 )
