@@ -52,14 +52,14 @@ class PersonAlertNode(Node):
                     person_seen = True
 
 
-        distance_msg = float(max_area)
+        distance_msg = Float32()
 
         if person_seen:
             if max_area > self.stop_threshold:
                 distance_msg.data = -1.0  # alert
                 self.get_logger().warn("Person too close! ALERT!")
             else:
-                distance_msg.data = max_area
+                distance_msg.data = float(max_area)
         else:
             distance_msg.data = 0.0
 
