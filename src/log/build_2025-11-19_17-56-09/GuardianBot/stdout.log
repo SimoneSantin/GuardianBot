@@ -1,0 +1,39 @@
+running egg_info
+writing ../build/GuardianBot/GuardianBot.egg-info/PKG-INFO
+writing dependency_links to ../build/GuardianBot/GuardianBot.egg-info/dependency_links.txt
+writing entry points to ../build/GuardianBot/GuardianBot.egg-info/entry_points.txt
+writing requirements to ../build/GuardianBot/GuardianBot.egg-info/requires.txt
+writing top-level names to ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
+reading manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+writing manifest file '../build/GuardianBot/GuardianBot.egg-info/SOURCES.txt'
+running build
+running build_py
+copying GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/patrol.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/Lidar_obsdtacle_avoidance.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+copying GuardianBot/driving_no_patrol.py -> /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot
+running install
+running install_lib
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_detection.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/patrol.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/mic_navigation.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/Lidar_obsdtacle_avoidance.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+copying /home/simone-wsl/GuardianBot/src/build/GuardianBot/build/lib/GuardianBot/driving_no_patrol.py -> /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_detection.py to mic_detection.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/patrol.py to patrol.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/mic_navigation.py to mic_navigation.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/Lidar_obsdtacle_avoidance.py to Lidar_obsdtacle_avoidance.cpython-310.pyc
+byte-compiling /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot/driving_no_patrol.py to driving_no_patrol.cpython-310.pyc
+running install_data
+running install_egg_info
+removing '/home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../build/GuardianBot/GuardianBot.egg-info to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/python3.10/site-packages/GuardianBot-0.0.0-py3.10.egg-info
+running install_scripts
+Installing driving_no_patrol script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing lidar_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing mic_detection script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing mic_navigation script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing obstacle_avoidance script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+Installing patrol script to /home/simone-wsl/GuardianBot/src/install/GuardianBot/lib/GuardianBot
+writing list of installed files to '/home/simone-wsl/GuardianBot/src/build/GuardianBot/install.log'

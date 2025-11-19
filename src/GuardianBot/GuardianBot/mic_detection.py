@@ -31,7 +31,7 @@ class MicrophoneNode(Node):
 
         self.timer = self.create_timer(0.05, self.read_mic)
 
-        Tuning.set_vad_threshold(3.5)
+        # Tuning.set_vad_threshold(3.5) SET THE THRESHOLD WITH THIS FUNCTION
 
     def read_mic(self):
         raw_angle = self.mic.direction

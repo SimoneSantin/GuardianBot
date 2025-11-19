@@ -8,12 +8,13 @@ setup.py
 ../build/GuardianBot/GuardianBot.egg-info/requires.txt
 ../build/GuardianBot/GuardianBot.egg-info/top_level.txt
 ../build/GuardianBot/GuardianBot.egg-info/zip-safe
+GuardianBot/Lidar_obsdtacle_avoidance.py
 GuardianBot/__init__.py
+GuardianBot/driving_no_patrol.py
 GuardianBot/lidar_detection.py
 GuardianBot/mic_detection.py
 GuardianBot/mic_navigation.py
-GuardianBot/noise_monitor.py
-GuardianBot/sound_direction.py
+GuardianBot/patrol.py
 GuardianBot/tuning.py
 resource/GuardianBot
 test/test_copyright.py

@@ -1,5 +1,8 @@
 [console_scripts]
+driving_no_patrol = GuardianBot.driving_no_patrol:main
 lidar_detection = GuardianBot.lidar_detection:main
 mic_detection = GuardianBot.mic_detection:main
 mic_navigation = GuardianBot.mic_navigation:main
+obstacle_avoidance = GuardianBot.obstacle_avoidance:main
+patrol = GuardianBot.patrol:main
 

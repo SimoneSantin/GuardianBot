@@ -14,7 +14,7 @@ class PersonAlertNode(Node):
         self.get_logger().info("PersonAlertNode started")
 
         self.bridge = CvBridge()
-        self.create_subscription(Image, '/camera/rgb/image_raw', self.image_callback, 1)
+        self.create_subscription(Image, '/oakd/rgb/preview/image_raw', self.image_callback, 1)
 
         self.dist_pub = self.create_publisher(Float32, '/person_distance', 10)
 
