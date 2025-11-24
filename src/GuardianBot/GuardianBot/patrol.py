@@ -5,33 +5,47 @@ from threading import Lock, Thread
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Directions,TurtleBot4Navigator
 from std_msgs.msg import Float32
 from rclpy.executors import SingleThreadedExecutor
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+import time
 
 
 
-class SoundMonitor(Node):     #this class will run in the background and monitor noise
+
+class SoundMonitor(Node):     # this class will run in the background and monitor noise
 
     def __init__(self, lock):
         super().__init__('sound_monitor')
 
         self.lock = lock
+        self.angle = 0.0
+        self.get_logger().info("SoundMonitor node created")
 
-        # Subscribe to the /sound_direction topic
+        
+
+        # Subscribe to the /sound_direction topic with explicit QoS
         self.sub = self.create_subscription(
             Float32,
-            '/sound_direction',      
+            '/sound_direction',
             self.sound_state_callback,
             10
         )
 
     # Callbacks
-    def sound_state_callback(self, msg):
+    def sound_state_callback(self, msg: Float32):
         with self.lock:
-            self.angle = msg
+            try:
+                self.angle = float(msg.data)
+                self.get_logger().debug(f"Received sound direction: {self.angle}")
+            except Exception as e:
+                self.get_logger().error(f"Error parsing message: {e}")
 
     def thread_function(self):
+        self.get_logger().info("SoundMonitor thread starting executor.spin()")
         executor = SingleThreadedExecutor()
         executor.add_node(self)
         executor.spin()
+        self.get_logger().info("SoundMonitor executor.spin() exited")
+
 
 
 
@@ -41,55 +55,60 @@ class SoundMonitor(Node):     #this class will run in the background and monitor
 def main():
     rclpy.init()
 
-
-
     lock = Lock()
     sound_monitor = SoundMonitor(lock)
+    thread = Thread(target=sound_monitor.thread_function, daemon=True)
+    thread.start()
+
+    # short wait so the executor registers the subscription
+  
+    time.sleep(0.2)
+
+
     patrol = True
     position_index = 0
-    angle = previous_angle = 0
+    angle  = 0
+    previous_angle = 0
+
 
     # We will add our code here
     navigator = TurtleBot4Navigator()
+    
     # Start on dock
-   
-
-    #thread = Thread(target=sound_monitor.thread_function, daemon=True)
-    #thread.start()
-
-
     if not navigator.getDockedStatus():
         navigator.info("Docking before initialising pose")
-        navigator.dock()
-
-
-    # Set initial pose
-    initial_pose = navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.NORTH,)
-    navigator.setInitialPose(initial_pose)
-
+        #navigator.dock()
 
     # Wait for Nav2
     navigator.waitUntilNav2Active()
 
     # Undock
-    navigator.undock()
+    #navigator.undock()
+
+    navigator.info("Setting Pose")
+    # Set initial pose
+    initial_pose = navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.NORTH,)
+    navigator.setInitialPose(initial_pose)
+
+
+
 
     # Set goal poses
     goal_poses = []
-    goal_poses.append(navigator.getPoseStamped([0, -4],TurtleBot4Directions.EAST))
-    goal_poses.append(navigator.getPoseStamped([3, -4],TurtleBot4Directions.NORTH))
-    goal_poses.append(navigator.getPoseStamped([3, 5],TurtleBot4Directions.WEST))
-    goal_poses.append(navigator.getPoseStamped([0, 5],TurtleBot4Directions.SOUTH))
+    navigator.info("making poses")
+    goal_poses.append(navigator.getPoseStamped([0.0, -4.0],90))
+    goal_poses.append(navigator.getPoseStamped([3.0, -4.0],TurtleBot4Directions.NORTH))
+    goal_poses.append(navigator.getPoseStamped([3.0, 5.0],TurtleBot4Directions.WEST))
+    goal_poses.append(navigator.getPoseStamped([0.0, 5.0],TurtleBot4Directions.SOUTH))
+    
 
-
-
+    navigator.info("entering loop")
     while True :
-      
         patrol = (previous_angle==angle)
-
         if patrol:
             # Navigate to next position
-            navigator.startToPose(goal_poses[position_index])
+            navigator.info(str(position_index))
+            #navigator.startToPose(goal_poses[position_index])
 
             position_index = position_index + 1
             if position_index >= len(goal_poses):
