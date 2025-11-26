@@ -30,12 +30,27 @@ class SoundMonitor(Node):     # this class will run in the background and monito
             10
         )
 
+        self.sub = self.create_subscription(
+            Float32,
+            '/patrol_state',
+            self.patrol_state_callback,
+            10
+        )
+
     # Callbacks
     def sound_state_callback(self, msg: Float32):
         with self.lock:
             try:
                 self.angle = float(msg.data)
                 self.get_logger().debug(f"Received sound direction: {self.angle}")
+            except Exception as e:
+                self.get_logger().error(f"Error parsing message: {e}")
+
+    def patrol_state_callback(self, msg: Float32):
+        with self.lock:
+            try:
+                self.state = float(msg.data)
+                self.get_logger().debug(f"New state: {self.state}")
             except Exception as e:
                 self.get_logger().error(f"Error parsing message: {e}")
 
@@ -69,52 +84,49 @@ def main():
     position_index = 0
     angle  = 0
     previous_angle = 0
+    state = 0
 
 
-    # We will add our code here
     navigator = TurtleBot4Navigator()
     
-    # Start on dock
-    if not navigator.getDockedStatus():
-        navigator.info("Docking before initialising pose")
-        #navigator.dock()
-
     # Wait for Nav2
     navigator.waitUntilNav2Active()
 
-    # Undock
-    #navigator.undock()
-
     navigator.info("Setting Pose")
     # Set initial pose
-    initial_pose = navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.NORTH,)
+    initial_pose = navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.EAST,)
     navigator.setInitialPose(initial_pose)
-
-
-
 
     # Set goal poses
     goal_poses = []
     navigator.info("making poses")
-    goal_poses.append(navigator.getPoseStamped([0.0, -4.0],90))
-    goal_poses.append(navigator.getPoseStamped([3.0, -4.0],TurtleBot4Directions.NORTH))
-    goal_poses.append(navigator.getPoseStamped([3.0, 5.0],TurtleBot4Directions.WEST))
-    goal_poses.append(navigator.getPoseStamped([0.0, 5.0],TurtleBot4Directions.SOUTH))
     
+    goal_poses.append(navigator.getPoseStamped([-1.0, 0.0],TurtleBot4Directions.EAST))
+    goal_poses.append(navigator.getPoseStamped([-1.0, -1.0],TurtleBot4Directions.NORTH))
+    goal_poses.append(navigator.getPoseStamped([0.0, -1.0],TurtleBot4Directions.WEST))
+    goal_poses.append(navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.SOUTH))
+    
+   
+
 
     navigator.info("entering loop")
     while True :
-        patrol = (previous_angle==angle)
+        if angle != previous_angle:
+            patrol = False
+        if state == 1:
+            patrol = True
+            state = 0
+
         if patrol:
             # Navigate to next position
             navigator.info(str(position_index))
-            #navigator.startToPose(goal_poses[position_index])
+            navigator.startToPose(goal_poses[position_index])
 
             position_index = position_index + 1
             if position_index >= len(goal_poses):
                 position_index = 0
         else:
-            print("sound")
+            navigator.info(str(position_index))
 
 
     rclpy.shutdown()
