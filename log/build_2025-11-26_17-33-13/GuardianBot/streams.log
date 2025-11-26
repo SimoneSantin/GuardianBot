@@ -1,0 +1,30 @@
+[0.357s] Invoking command in '/home/arnaud/ros2_ws/gitty/build/GuardianBot': PYTHONPATH=/home/arnaud/ros2_ws/gitty/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arnaud/ros2_ws/gitty/build/GuardianBot/build --no-deps symlink_data
+[0.503s] running develop
+[0.587s] running egg_info
+[0.587s] creating GuardianBot.egg-info
+[0.587s] writing GuardianBot.egg-info/PKG-INFO
+[0.587s] writing dependency_links to GuardianBot.egg-info/dependency_links.txt
+[0.587s] writing entry points to GuardianBot.egg-info/entry_points.txt
+[0.587s] writing requirements to GuardianBot.egg-info/requires.txt
+[0.587s] writing top-level names to GuardianBot.egg-info/top_level.txt
+[0.587s] writing manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[0.588s] reading manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[0.588s] writing manifest file 'GuardianBot.egg-info/SOURCES.txt'
+[0.589s] running build_ext
+[0.589s] Creating /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/python3.10/site-packages/GuardianBot.egg-link (link to .)
+[0.590s] Installing driving_no_patrol script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing driving_no_patrol_V2 script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing lidar_detection script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing mic_detection script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing mic_navigation script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing obstacle_avoidance script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] Installing patrol script to /home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/GuardianBot
+[0.590s] 
+[0.590s] Installed /home/arnaud/ros2_ws/gitty/build/GuardianBot
+[0.590s] running symlink_data
+[0.590s] creating /home/arnaud/ros2_ws/gitty/install/GuardianBot/share/ament_index
+[0.590s] creating /home/arnaud/ros2_ws/gitty/install/GuardianBot/share/ament_index/resource_index
+[0.590s] creating /home/arnaud/ros2_ws/gitty/install/GuardianBot/share/ament_index/resource_index/packages
+[0.590s] symbolically linking /home/arnaud/ros2_ws/gitty/build/GuardianBot/resource/GuardianBot -> /home/arnaud/ros2_ws/gitty/install/GuardianBot/share/ament_index/resource_index/packages
+[0.590s] symbolically linking /home/arnaud/ros2_ws/gitty/build/GuardianBot/package.xml -> /home/arnaud/ros2_ws/gitty/install/GuardianBot/share/GuardianBot
+[0.605s] Invoked command in '/home/arnaud/ros2_ws/gitty/build/GuardianBot' returned '0': PYTHONPATH=/home/arnaud/ros2_ws/gitty/build/GuardianBot/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/arnaud/ros2_ws/gitty/install/GuardianBot/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/arnaud/ros2_ws/gitty/build/GuardianBot/build --no-deps symlink_data
