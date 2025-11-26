@@ -1,0 +1,21 @@
+Build package
+rm -r build install log
+colcon build --symlink-install --packages-select GuardianBot
+source ./install/setup.bash
+
+#use ip of turtlebot
+~/sync_rpi_time.sh 192.168.0.102 	
+
+
+
+
+Startup Patrol
+
+Terminal:
+ros2 launch turtlebot4_navigation localization.launch.py map:=Room_Robot_V2.yaml
+ros2 launch turtlebot4_navigation nav2.launch.py
+
+Optional for visualisation of map:
+ros2 launch turtlebot4_viz view_robot.launch.py
+
+
