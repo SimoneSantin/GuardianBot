@@ -18,8 +18,8 @@ class SoundFollower(Node):
 
     def __init__(self):
         super().__init__('sound_follower')
-        navigator = TurtleBot4Navigator()
-        navigator.waitUntilNav2Active()
+        self.navigator = TurtleBot4Navigator()
+        self.navigator.waitUntilNav2Active()
         # ---------------- SUBSCRIPTIONS ----------------
         self.create_subscription(Float32, "/sound_direction", self.sound_cb, 10)
         self.create_subscription(LaserScan, "/scan", self.lidar_cb, 10)

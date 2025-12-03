@@ -23,7 +23,7 @@ class PersonAlertNode(Node):
 
         self.dist_pub = self.create_publisher(Float32, '/person_distance', 10)
 
-        self.stop_threshold = 30000  # area threshold
+        self.stop_threshold = 40000  # area threshold
         self.model = YOLO('yolov8n.pt')
 
     def image_callback(self, msg: Image):
