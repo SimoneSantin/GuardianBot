@@ -101,9 +101,9 @@ def main():
     goal_poses = []
     navigator.info("making poses")
     
-    goal_poses.append(navigator.getPoseStamped([-1.0, 0.0],TurtleBot4Directions.EAST))
-    goal_poses.append(navigator.getPoseStamped([-1.0, -1.0],TurtleBot4Directions.NORTH))
-    goal_poses.append(navigator.getPoseStamped([0.0, -1.0],TurtleBot4Directions.WEST))
+    goal_poses.append(navigator.getPoseStamped([-2.0, 0.0],TurtleBot4Directions.EAST))
+    goal_poses.append(navigator.getPoseStamped([-2.0, -2.0],TurtleBot4Directions.NORTH))
+    goal_poses.append(navigator.getPoseStamped([0.0, -2.0],TurtleBot4Directions.WEST))
     goal_poses.append(navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.SOUTH))
     
    
