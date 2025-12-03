@@ -30,6 +30,7 @@ setup(
             'obstacle_avoidance= GuardianBot.obstacle_avoidance:main',
             'patrol= GuardianBot.patrol:main',
             'driving_no_patrol= GuardianBot.driving_no_patrol:main',
+            'driving_no_patrol2= GuardianBot.driving_no_patrol2:main',
             'driving_no_patrol_V2= GuardianBot.driving_no_patrol_V2:main',
             'yolo_detection= GuardianBot.yolo_detection:main',
         ],
