@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16MultiArray
+from std_msgs.msg import Int16MultiArray, Float32
 import speech_recognition as sr
 import numpy as np
 import array
@@ -23,9 +23,17 @@ class SpeechRecNode(Node):
             qos_profile=qos_profile_sensor_data,
             
         )
+        self.subscription = self.create_subscription(
+            Float32,
+            '/patrol_state',
+            self.patrol_state_callback,
+            10
+            
+            
+        )
         
         self.recognizer = sr.Recognizer()
-        
+        self.listen = False
         # Buffer to hold audio bytes until we have enough to process
         self.audio_buffer = bytearray()
         
@@ -41,13 +49,15 @@ class SpeechRecNode(Node):
         raw_data = array.array('h', msg.data).tobytes()
         
         # 2. Add to buffer
-        self.audio_buffer.extend(raw_data)
+        if self.listen:
+            self.audio_buffer.extend(raw_data)
         
         # 3. Check if we have enough data to attempt recognition
         if len(self.audio_buffer) >= self.bytes_per_process:
             self.process_speech(self.audio_buffer)
             # Clear buffer (or implement a sliding window for better results)
             self.audio_buffer = bytearray()
+            self.listen = False
 
     def process_speech(self, audio_bytes):
         # Convert raw bytes to AudioData object expected by speech_recognition
@@ -58,12 +68,30 @@ class SpeechRecNode(Node):
             # Using Google Web Speech API (requires internet, easy to set up)
             # For offline, you can use Sphinx or Whisper
             text = self.recognizer.recognize_google(audio_data)
-            self.get_logger().info(f"I heard: '{text}'")
+            self.get_logger().info(f"I heard: '{text}'")                
             
+            #decision tree for speech recognition
+            if "yes" in text:
+                 self.get_logger().info(f"heard yes")
+            elif "no" in text:
+                self.get_logger().info(f"heard no")
+            else:
+                self.get_logger().info(f"heard nothing")
+
         except sr.UnknownValueError:
             self.get_logger().warn("Could not understand audio")
         except sr.RequestError as e:
             self.get_logger().error(f"API Error: {e}")
+
+    def patrol_state_callback(self, msg: Float32):
+        
+        if float(msg.data) == 5:
+            self.listen = True
+            self.get_logger().info(f"start listening")
+
+
+
+
 
 def main(args=None):
     rclpy.init(args=args)
