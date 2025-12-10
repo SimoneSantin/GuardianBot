@@ -21,6 +21,12 @@ class PersonAlertNode(Node):
             1
         )
 
+        self.state_pub = self.create_publisher(
+            Float32,
+            "/patrol_state",
+            10
+        )
+
         self.dist_pub = self.create_publisher(Float32, '/person_distance', 10)
 
         self.stop_threshold = 40000  # area threshold
@@ -58,6 +64,9 @@ class PersonAlertNode(Node):
             if max_area > self.stop_threshold:
                 distance_msg.data = 1.0  # alert
                 self.get_logger().warn("Person too close! ALERT!")
+                msg = Float32()
+                msg.data = 2
+                self.state_pub.publish(msg)
             else:
                 distance_msg.data = float(max_area)
         else:

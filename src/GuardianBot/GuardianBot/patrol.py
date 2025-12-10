@@ -37,6 +37,12 @@ class SoundMonitor(Node):     # this class will run in the background and monito
             10
         )
 
+        self.state_pub = self.create_publisher(
+            Float32,
+            "/patrol_state",
+            10
+        )
+
     # Callbacks
     def sound_state_callback(self, msg: Float32):
         with self.lock:
@@ -86,15 +92,17 @@ def main():
     previous_angle = 0
     state = 0
 
-
+    print("start nav")
     navigator = TurtleBot4Navigator()
-    
+    navigator.info("Setting Pose")
+
     # Wait for Nav2
     navigator.waitUntilNav2Active()
 
     navigator.info("Setting Pose")
     # Set initial pose
     initial_pose = navigator.getPoseStamped([0.0, 0.0],TurtleBot4Directions.EAST,)
+    navigator.info("Setting Pose2")
     navigator.setInitialPose(initial_pose)
 
     # Set goal poses
@@ -113,11 +121,17 @@ def main():
     while True :
         if angle != previous_angle:
             patrol = False
-        if state == 1:
-            patrol = True
-            state = 0
+            msg = Float32()
+            msg.data = 1
+            sound_monitor.state_pub.publish(msg)
+        else:
+            previous_angle = angle
+            print(angle)
+        
 
-        if patrol:
+        
+
+        if state == 0:
             # Navigate to next position
             navigator.info(str(position_index))
             navigator.startToPose(goal_poses[position_index])
@@ -125,8 +139,16 @@ def main():
             position_index = position_index + 1
             if position_index >= len(goal_poses):
                 position_index = 0
+        elif state == 2:
+            #speaker
+            msg = Float32()
+            msg.data = 4
+            sound_monitor.state_pub.publish(msg)
+        elif state == 5:
+            navigator.startToPose(navigator.getPoseStamped([0.45, -3.15],TurtleBot4Directions.EAST))
         else:
             navigator.info(str(position_index))
+            
 
 
     rclpy.shutdown()

@@ -19,3 +19,13 @@ Optional for visualisation of map:
 ros2 launch turtlebot4_viz view_robot.launch.py
 
 
+laptop:
+ros2 run GuardianBot patrol
+ros2 run GuardianBot driving_no_patrol_V2
+ros2 run GuardianBot speech_text
+
+robot:
+ros2 run GuardianBot yolo
+ros2 run GuardianBot mic_detection
+ros2 run GuardianBot mic_stream
+

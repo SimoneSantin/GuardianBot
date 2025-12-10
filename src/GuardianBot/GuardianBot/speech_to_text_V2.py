@@ -5,6 +5,7 @@ from std_msgs.msg import Int16MultiArray, Float32
 import speech_recognition as sr
 import numpy as np
 import array
+import re
 
 from rclpy.qos import qos_profile_sensor_data
 
@@ -28,8 +29,12 @@ class SpeechRecNode(Node):
             '/patrol_state',
             self.patrol_state_callback,
             10
-            
-            
+
+        )
+        self.state_pub = self.create_publisher(
+            Float32,
+            "/patrol_state",
+            10
         )
         
         self.recognizer = sr.Recognizer()
@@ -71,10 +76,16 @@ class SpeechRecNode(Node):
             self.get_logger().info(f"I heard: '{text}'")                
             
             #decision tree for speech recognition
-            if "yes" in text:
-                 self.get_logger().info(f"heard yes")
-            elif "no" in text:
+            if re.search(r'\byes\b', text, re.IGNORECASE) in text:
+                self.get_logger().info(f"heard yes")
+                msg = Float32()
+                msg.data = 5
+                self.state_pub.publish(msg)
+            elif re.search(r'\bno\b', text, re.IGNORECASE):
                 self.get_logger().info(f"heard no")
+                msg = Float32()
+                msg.data = 0
+                self.state_pub.publish(msg)
             else:
                 self.get_logger().info(f"heard nothing")
 
@@ -85,7 +96,7 @@ class SpeechRecNode(Node):
 
     def patrol_state_callback(self, msg: Float32):
         
-        if float(msg.data) == 5:
+        if float(msg.data) == 4:
             self.listen = True
             self.get_logger().info(f"start listening")
 
