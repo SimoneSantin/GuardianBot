@@ -27,6 +27,8 @@ setup(
             'lidar_detection = GuardianBot.lidar_detection:main',
             'mic_detection = GuardianBot.mic_detection:main',
             'mic_navigation = GuardianBot.mic_navigation:main',
+            'mic_stream = GuardianBot.mic_stream:main',
+            'speech_text = GuardianBot.speech_to_text_V2:main',
             'obstacle_avoidance= GuardianBot.obstacle_avoidance:main',
             'patrol= GuardianBot.patrol:main',
             'driving_no_patrol= GuardianBot.driving_no_patrol:main',
