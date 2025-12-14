@@ -35,6 +35,7 @@ setup(
             'driving_no_patrol2= GuardianBot.driving_no_patrol2:main',
             'driving_no_patrol_V2= GuardianBot.driving_no_patrol_V2:main',
             'yolo_detection= GuardianBot.yolo_detection:main',
+            'testing_driving= GuardianBot.testing_driving:main',
         ],
     },
 )
