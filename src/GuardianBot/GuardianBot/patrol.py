@@ -86,12 +86,17 @@ def main():
     time.sleep(0.2)
 
 
-    patrol = True
+    first = True
     position_index = 0
-    angle  = 0
+    current_angle = 0
     previous_angle = 0
-    state = 0
+    current_state = 0
 
+    with lock:
+            current_angle = sound_monitor.angle
+            current_state = getattr(sound_monitor, 'state', 0) # Handle case if state isn't
+
+    current_angle = previous_angle
     print("start nav")
     navigator = TurtleBot4Navigator()
     navigator.info("Setting Pose")
@@ -119,35 +124,49 @@ def main():
 
     navigator.info("entering loop")
     while True :
-        if angle != previous_angle:
-            patrol = False
-            msg = Float32()
-            msg.data = 1
-            sound_monitor.state_pub.publish(msg)
-        else:
-            previous_angle = angle
-            print(angle)
-        
 
+        with lock:
+            current_angle = sound_monitor.angle
+            current_state = getattr(sound_monitor, 'state', 0) # Handle case if state isn't
         
+        navigator.info("loop")
+        navigator.info(f"Current state: {current_state}")
+        
+        if first:
+            current_state == 0.0
+            previous_angle = current_angle
+            first = False
 
-        if state == 0:
+
+        if current_state == 0.0:
+
             # Navigate to next position
             navigator.info(str(position_index))
+            navigator.info(str(current_angle))
+            navigator.info(str(previous_angle))
             navigator.startToPose(goal_poses[position_index])
 
             position_index = position_index + 1
             if position_index >= len(goal_poses):
                 position_index = 0
-        elif state == 2:
-            #speaker
-            msg = Float32()
-            msg.data = 4
-            sound_monitor.state_pub.publish(msg)
-        elif state == 5:
+
+            if current_angle != previous_angle:
+                navigator.info("SOUND")
+                navigator.info(str(current_angle))
+            
+                msg = Float32()
+                msg.data = 1.0
+                sound_monitor.state_pub.publish(msg)
+                previous_angle = current_angle   
+                current_state = 1.0 
+
+
+        elif current_state == 5.0:
             navigator.startToPose(navigator.getPoseStamped([0.45, -3.15],TurtleBot4Directions.EAST))
-        else:
-            navigator.info(str(position_index))
+            msg = Float32()
+            msg.data = 0.0
+            sound_monitor.state_pub.publish(msg)
+        
             
 
 

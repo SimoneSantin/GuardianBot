@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16MultiArray, Float32
+from std_msgs.msg import Int16MultiArray, Float32, String
 import speech_recognition as sr
 import numpy as np
 import array
 import re
+import time
 
 from rclpy.qos import qos_profile_sensor_data
 
@@ -36,6 +37,11 @@ class SpeechRecNode(Node):
             "/patrol_state",
             10
         )
+        self.audio_pub = self.create_publisher(
+            String,
+            "/guardianbot/audio_cmd",
+            10
+        )
         
         self.recognizer = sr.Recognizer()
         self.listen = False
@@ -43,7 +49,7 @@ class SpeechRecNode(Node):
         self.audio_buffer = bytearray()
         
         # How many seconds of audio to process at a time (simplified approach)
-        self.process_interval_seconds = 10
+        self.process_interval_seconds = 5
         self.bytes_per_process = RATE * SAMPLE_WIDTH * self.process_interval_seconds
         
         self.get_logger().info("Speech Recognition Node Started")
@@ -76,15 +82,27 @@ class SpeechRecNode(Node):
             self.get_logger().info(f"I heard: '{text}'")                
             
             #decision tree for speech recognition
-            if re.search(r'\byes\b', text, re.IGNORECASE) in text:
+            if "yes" in text:
                 self.get_logger().info(f"heard yes")
+
+                msg = String()
+                msg.data = "guide"
+                self.audio_pub.publish(msg)
+                time.sleep(8)
+
                 msg = Float32()
-                msg.data = 5
+                msg.data = 5.0
                 self.state_pub.publish(msg)
-            elif re.search(r'\bno\b', text, re.IGNORECASE):
+            elif "no" in text:
                 self.get_logger().info(f"heard no")
+
+                msg = String()
+                msg.data = "warn"
+                self.audio_pub.publish(msg)
+                time.sleep(8)
+
                 msg = Float32()
-                msg.data = 0
+                msg.data = 0.0
                 self.state_pub.publish(msg)
             else:
                 self.get_logger().info(f"heard nothing")
@@ -96,7 +114,11 @@ class SpeechRecNode(Node):
 
     def patrol_state_callback(self, msg: Float32):
         
-        if float(msg.data) == 4:
+        if float(msg.data) == 2:
+            msg = String()
+            msg.data = "ask"
+            self.audio_pub.publish(msg)
+            time.sleep(8)
             self.listen = True
             self.get_logger().info(f"start listening")
 

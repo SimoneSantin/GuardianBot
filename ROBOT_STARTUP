@@ -28,4 +28,5 @@ robot:
 ros2 run GuardianBot yolo
 ros2 run GuardianBot mic_detection
 ros2 run GuardianBot mic_stream
+ros2 run GuardianBot speaker
 

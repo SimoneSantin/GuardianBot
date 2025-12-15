@@ -65,7 +65,7 @@ class PersonAlertNode(Node):
                 distance_msg.data = 1.0  # alert
                 self.get_logger().warn("Person too close! ALERT!")
                 msg = Float32()
-                msg.data = 2
+                msg.data = 2.0
                 self.state_pub.publish(msg)
             else:
                 distance_msg.data = float(max_area)
