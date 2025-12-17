@@ -7,7 +7,7 @@ import usb.util
 import time
 from GuardianBot.tuning import Tuning  
 
-
+#Microphone node for publishing the angle after normalization
 class MicrophoneNode(Node):
 
     def __init__(self):
@@ -31,7 +31,7 @@ class MicrophoneNode(Node):
 
         self.timer = self.create_timer(0.05, self.read_mic)
 
-        # Tuning.set_vad_threshold(3.5) SET THE THRESHOLD WITH THIS FUNCTION
+        Tuning.set_vad_threshold(3.5) #SET THE THRESHOLD WITH THIS FUNCTION
 
     def read_mic(self):
         raw_angle = self.mic.direction
@@ -39,7 +39,7 @@ class MicrophoneNode(Node):
         if raw_angle is None:
             return
 
-        # normalizza: 0–360 → -180/+180
+        # normalize the angle: 0–360 → -180/+180
         angle = raw_angle
         if angle > 180:
             angle -= 360

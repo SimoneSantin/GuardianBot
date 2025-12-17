@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+#Tuning class imported from ReSpeaker to perform sound recognition https://github.com/respeaker/usb_4_mic_array/blob/master/tuning.py
 
 import sys
 import struct
