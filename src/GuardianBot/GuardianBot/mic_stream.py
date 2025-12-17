@@ -4,6 +4,8 @@ from std_msgs.msg import Float32
 import pyaudio
 import wave
 
+#class to stream audio: https://github.ugent.be/gabbo/robotics-boilerplate/blob/master/audio_listener/audio_listener/audio_listener.py
+
 RESPEAKER_RATE = 16000
 RESPEAKER_CHANNELS = 1 # change base on firmwares, 1_channel_firmware.bin as 1 or 6_channels_firmware.bin as 6
 RESPEAKER_WIDTH = 2
@@ -21,6 +23,7 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from std_msgs.msg import Int16MultiArray, MultiArrayDimension
+
 
 
 class AudioListenerNode(Node):

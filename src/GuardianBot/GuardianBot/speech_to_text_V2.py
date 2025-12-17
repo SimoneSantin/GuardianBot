@@ -42,7 +42,7 @@ class SpeechRecNode(Node):
             "/guardianbot/audio_cmd",
             10
         )
-        
+        self.previous_state = 0
         self.recognizer = sr.Recognizer()
         self.listen = False
         # Buffer to hold audio bytes until we have enough to process
@@ -59,7 +59,7 @@ class SpeechRecNode(Node):
         # efficient conversion using python array
         raw_data = array.array('h', msg.data).tobytes()
         
-        # 2. Add to buffer
+        # 2. Add to buffer when listening is needed
         if self.listen:
             self.audio_buffer.extend(raw_data)
         
@@ -85,6 +85,7 @@ class SpeechRecNode(Node):
             if "yes" in text:
                 self.get_logger().info(f"heard yes")
 
+                #play audio
                 msg = String()
                 msg.data = "guide"
                 self.audio_pub.publish(msg)
@@ -109,18 +110,23 @@ class SpeechRecNode(Node):
 
         except sr.UnknownValueError:
             self.get_logger().warn("Could not understand audio")
+            self.listen = True
+            self.get_logger().info(f"start listening again")
         except sr.RequestError as e:
             self.get_logger().error(f"API Error: {e}")
 
     def patrol_state_callback(self, msg: Float32):
-        
-        if float(msg.data) == 2:
-            msg = String()
-            msg.data = "ask"
-            self.audio_pub.publish(msg)
-            time.sleep(8)
+        #only start when comming from driving towards someone and after having seen someone then play first audio and start listening
+        if self.previous_state == 1 and float(msg.data) == 2:
+            self.previous_state = float(msg.data)
+            msg2 = String()
+            msg2.data = "ask"
+            self.audio_pub.publish(msg2)
+            time.sleep(7)
             self.listen = True
             self.get_logger().info(f"start listening")
+        
+        self.previous_state = float(msg.data)
 
 
 
